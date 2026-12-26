@@ -1,0 +1,21 @@
+[Unit]
+Description=CloudDB Spring Boot API
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+User=clouddb-api
+Group=clouddb-api
+WorkingDirectory=/opt/clouddb
+EnvironmentFile=/etc/clouddb/api.env
+ExecStart=/usr/bin/java -Xmx384m -jar /opt/clouddb/app.jar
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

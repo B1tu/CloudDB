@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --color-sidebar: #0b1f3a;
+  --color-sidebar-hover: #16304f;
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-soft: #f0fdfa;
+  --color-accent: #2dd4bf;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-control: #7c8ba1;
+  --color-foreground: #0f172a;
+  --color-muted: #475569;
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+}
+
+@layer base {
+  /* Chừa chỗ cho header dính và nhãn của ô nhập khi trình duyệt cuộn tới phần tử được focus. */
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    min-width: 320px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .on-navy :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  dialog::backdrop {
+    background: rgb(11 31 58 / 0.6);
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -86,8 +86,9 @@ export function CredentialsDialog({ credentials, title, onClose }: CredentialsDi
           <CopyRow label="Mật khẩu" value={credentials.password} secret />
         </dl>
         <p className="text-sm text-muted">
-          Host và port PostgreSQL do quản trị viên cung cấp riêng. Bạn cần có đường truy cập
-          database (mạng nội bộ hoặc SSH tunnel) để kết nối.
+          Host <code>clouddb-b1tu.duckdns.org</code> · Port <code>5432</code> · SSL <code>verify-full</code>
+          <br />
+          Dùng tên database làm Maintenance database trong pgAdmin. Cần quản trị viên duyệt IP công cộng và cấu hình chứng chỉ CA tin cậy. Tối đa 5 kết nối đồng thời cho mỗi tài khoản PostgreSQL.
         </p>
         <label className="flex min-h-11 items-center gap-3 text-sm font-medium">
           <input

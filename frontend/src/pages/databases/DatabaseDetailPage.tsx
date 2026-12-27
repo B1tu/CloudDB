@@ -192,9 +192,10 @@ function DatabaseDetail({ id }: { id: number }) {
             ]}
           />
           <p className="border-t border-border px-5 py-4 text-sm leading-relaxed text-muted">
-            Host và port do quản trị viên cung cấp riêng. Bạn cần có đường truy cập database (mạng
-            nội bộ hoặc SSH tunnel) để kết nối.
-          </p>
+            Host <code>clouddb-b1tu.duckdns.org</code> · Port <code>5432</code> · SSL <code>verify-full</code>
+          <br />
+          Dùng tên database làm Maintenance database trong pgAdmin. Cần quản trị viên duyệt IP công cộng và cấu hình chứng chỉ CA tin cậy. Tối đa 5 kết nối đồng thời cho mỗi tài khoản PostgreSQL.
+        </p>
         </Card>
 
         {canReset(db.status) && (

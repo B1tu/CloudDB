@@ -87,8 +87,8 @@ export function LandingPage() {
             </figcaption>
             <pre className="overflow-x-auto p-5 font-mono text-sm leading-7 text-slate-100">
               <code>
-                <span className="text-accent">psql</span> \{'\n'}
-                {'  '}--host=<span className="text-slate-300">{'<quản trị viên cấp>'}</span> \{'\n'}
+                <span className="text-accent">PGSSLMODE=verify-full psql</span> \{'\n'}
+                {'  '}--host=<span className="text-slate-300">clouddb-b1tu.duckdns.org</span> \{'\n'}
                 {'  '}--dbname=<span className="text-slate-300">{'<tên bạn đặt>'}</span> \{'\n'}
                 {'  '}--username=<span className="text-slate-300">{'<CloudDB cấp>'}</span>
               </code>

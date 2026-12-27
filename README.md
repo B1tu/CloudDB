@@ -1,13 +1,56 @@
 # CloudDB • PostgreSQL Database as a Service
 
-Repo chung cho nhóm. Backend dùng Java 21 và Spring Boot, frontend dự kiến React và Vite. Hiện frontend/ có prompt và mẫu cấu hình, chưa có ứng dụng React. GitHub lưu mã nguồn. API chạy riêng trên EC2 sau khi chủ dự án triển khai.
+CloudDB cung cấp database PostgreSQL theo tài khoản. Giao diện React, TypeScript và Vite gọi Spring Boot trên Java 21 qua đường dẫn cùng tên miền `/api`.
+
+- [Website thử nghiệm](https://clouddb-b1tu.duckdns.org)
+- [Kiến trúc, kiểm thử và vận hành EC2](backend/docs/OPERATIONS.md)
+
+Các bước SSH bên dưới dành cho môi trường phát triển. Người dùng website truy cập trực tiếp qua HTTPS.
 
 - [Hướng dẫn chủ EC2 triển khai và cấp quyền tunnel](backend/docs/EC2-API.md)
 - [Prompt dành cho bạn Frontend](frontend/PROMPT.md)
 - [API Backend](backend/BACKEND-HANDOVER.md)
 - [API ADMIN](backend/docs/ADMIN.md)
 
-## Bạn Frontend • Windows PowerShell
+## Chạy thử nhanh trên Windows
+
+Cài Node.js từ 22.22.2, Java 21 và Maven. Dùng chế độ mock để xem giao diện khi chưa có EC2.
+
+```powershell
+cd frontend
+npm ci
+npm run dev:mock
+```
+
+## Kiểm thử và build
+
+Từ thư mục gốc, dùng PowerShell trong cửa sổ khác.
+
+```powershell
+cd backend
+mvn test
+cd ../frontend
+npm run lint
+npm test
+$env:VITE_API_BASE_URL = "/api"
+npm run build
+```
+
+## Kiến trúc
+
+```mermaid
+flowchart TD
+    A[Trình duyệt] -->|HTTPS| B[Nginx]
+    B --> C[React]
+    B -->|/api| D[Spring Boot]
+    D --> E[(Metadata)]
+    D --> F[(Database khách hàng)]
+    G[pgAdmin từ IP được duyệt] -->|TLS verify-full| F
+```
+
+Người dùng tạo database, lưu thông tin đăng nhập một lần và có thể đặt lại mật khẩu. Quản trị viên xem thống kê và quản lý tài khoản. Các script EC2 dùng cấu hình riêng của dự án. Đọc [hướng dẫn vận hành](backend/docs/OPERATIONS.md) trước khi triển khai hoặc kiểm tra phục hồi.
+
+## Phát triển frontend với API thật
 
 ### 1. Lấy mã và tạo nhánh
 

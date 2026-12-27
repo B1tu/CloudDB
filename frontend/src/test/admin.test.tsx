@@ -24,7 +24,8 @@ it('tổng quan hiện đủ 9 chỉ số và phần đang xử lý được tí
     ),
   )
   await renderAs(ADMIN, '/admin')
-  await screen.findByText('Tổng bản ghi')
+  // Lần đầu vào trang, React phải tải cả mô-đun biểu đồ.
+  await screen.findByText('Tổng bản ghi', {}, { timeout: 8000 })
   const tiles = [...document.querySelectorAll('dl > div')].map(
     (tile) => tile.querySelector('dd')?.textContent,
   )

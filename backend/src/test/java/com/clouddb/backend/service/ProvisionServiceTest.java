@@ -40,7 +40,7 @@ class ProvisionServiceTest {
         String password = service.createDatabase("customer", 1);
         assertEquals(43, password.length());
         var order = inOrder(jdbc);
-        order.verify(jdbc).execute(contains("CREATE ROLE"));
+        order.verify(jdbc).execute(contains("CONNECTION LIMIT 5"));
         order.verify(jdbc).execute(contains("COMMENT ON ROLE"));
         order.verify(jdbc).execute(contains("WITH INHERIT TRUE"));
         order.verify(jdbc).execute(contains("WITH SET TRUE"));

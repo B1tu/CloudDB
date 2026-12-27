@@ -81,7 +81,7 @@ public class ProvisionService {
         String db = quote(name);
 
         // No connections are possible until isolation has been verified.
-        jdbc.execute("CREATE ROLE " + r + " NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS");
+        jdbc.execute("CREATE ROLE " + r + " NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 5");
         jdbc.execute("COMMENT ON ROLE " + r + " IS 'CloudDB tenant " + id + "'");
         jdbc.execute("GRANT " + r + " TO CURRENT_USER WITH INHERIT TRUE");
         jdbc.execute("GRANT " + r + " TO CURRENT_USER WITH SET TRUE");

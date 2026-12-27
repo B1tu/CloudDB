@@ -8,7 +8,7 @@ CloudDB cung cấp database PostgreSQL theo tài khoản. Giao diện React, Typ
 Các bước SSH bên dưới dành cho môi trường phát triển. Người dùng website truy cập trực tiếp qua HTTPS.
 
 - [Hướng dẫn chủ EC2 triển khai và cấp quyền tunnel](backend/docs/EC2-API.md)
-- [Prompt dành cho bạn Frontend](frontend/PROMPT.md)
+- [Cài đặt và kiểm thử giao diện](frontend/README.md)
 - [API Backend](backend/BACKEND-HANDOVER.md)
 - [API ADMIN](backend/docs/ADMIN.md)
 
@@ -54,10 +54,10 @@ Người dùng tạo database, lưu thông tin đăng nhập một lần và có
 
 ### 1. Lấy mã và tạo nhánh
 
-Cài Git, Node.js LTS hỗ trợ phiên bản Vite của dự án và OpenSSH Client. Nhận lời mời GitHub rồi chạy các lệnh sau trong thư mục muốn lưu project. Thay YOUR_GITHUB bằng tên tài khoản chủ repo.
+Cài Git, Node.js LTS hỗ trợ phiên bản Vite của dự án và OpenSSH Client. Nhận lời mời GitHub rồi chạy các lệnh sau trong thư mục muốn lưu project.
 
 ```powershell
-git clone https://github.com/YOUR_GITHUB/CloudDB.git
+git clone https://github.com/B1tu/CloudDB.git
 Set-Location CloudDB
 git switch -c feat/frontend
 node --version
@@ -76,7 +76,7 @@ Get-Content "$HOME\.ssh\clouddb_fe.pub"
 ssh-keygen -lf "$HOME\.ssh\clouddb_fe.pub"
 ```
 
-Gửi **chỉ file .pub**, fingerprint và IP công cộng của mạng bạn đang dùng cho chủ EC2. Giữ kín file không có đuôi .pub. Trong khi chờ cấp quyền, dùng frontend/PROMPT.md để bắt đầu xây dựng giao diện.
+Gửi **chỉ file .pub**, fingerprint và IP công cộng của mạng bạn đang dùng cho chủ EC2. Giữ kín file không có đuôi .pub.
 
 ### 3. Mở tunnel mỗi khi làm việc với API
 
@@ -98,7 +98,7 @@ Set-Location frontend
 if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 ```
 
-Kết quả mong đợi là UP. Chỉ đưa VITE_API_BASE_URL=http://127.0.0.1:8080/api vào .env.local. Nếu chưa có package.json, mở repo trong IDE và dùng toàn bộ PROMPT.md làm yêu cầu cho trợ lý lập trình. Sau khi có package.json, chạy tại frontend/:
+Kết quả mong đợi là UP. Chỉ đưa VITE_API_BASE_URL=http://127.0.0.1:8080/api vào .env.local. Chạy các lệnh sau trong thư mục `frontend/`:
 
 ```powershell
 if (Test-Path package-lock.json) { npm ci } else { npm install }

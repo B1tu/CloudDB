@@ -72,7 +72,7 @@ sudo ss -ltnp | grep ':8080'
 
 Đợi Spring khởi động rồi chạy lại curl nếu cần. Đạt khi health UP và API chỉ nghe 127.0.0.1:8080. Nếu lỗi xem sudo journalctl -u clouddb -n 60 --no-pager tại máy chủ, ẩn thông tin nhạy cảm trước khi chia sẻ. Không chạy smoke test ghi dữ liệu trên server chung khi nhóm đang demo.
 
-## 4. Cấp tunnel riêng cho bạn Frontend
+## 4. Cấp SSH tunnel cho nhóm phát triển frontend
 
 Nhận duy nhất dòng public key .pub do bạn ấy tạo theo README ở gốc repo. Xác thực fingerprint với bạn ấy. Lần đầu trên EC2 tạo user riêng không sudo và chỉ cho phép chuyển tiếp API. Ví dụ một thành viên, không dùng chung tài khoản ubuntu.
 

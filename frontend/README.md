@@ -1,6 +1,6 @@
 # CloudDB Frontend
 
-Giao diện web của CloudDB, dịch vụ cấp phát database PostgreSQL. Dùng React, Vite, TypeScript và Tailwind CSS. Yêu cầu gốc nằm trong [PROMPT.md](PROMPT.md).
+Giao diện web của CloudDB, dịch vụ cấp phát database PostgreSQL. Dùng React, Vite, TypeScript và Tailwind CSS.
 
 ## Cài đặt
 
@@ -77,10 +77,10 @@ Lỗi nội bộ chưa được bắt (ví dụ mất kết nối DB quản lý)
 ## API còn thiếu
 
 - Hạn mức database cho USER: hiện chỉ biết khi nhận lỗi 409.
-- Host và port PostgreSQL: người dùng phải hỏi quản trị viên.
+- Host và cổng PostgreSQL hiện được cấu hình trong giao diện. API chưa trả về các giá trị này.
 - Refresh token và đăng xuất phía máy chủ: đăng xuất chỉ xóa phiên trong trình duyệt.
 - Dữ liệu theo thời gian: chưa thể vẽ biểu đồ lịch sử.
 
 ## Tình trạng kiểm thử
 
-Toàn bộ mới được kiểm thử với backend mock. **Chưa kiểm thử với API thật trên EC2.**
+Bộ kiểm thử tự động sử dụng API mô phỏng. Nhóm đã kiểm thử thủ công trên EC2 và ghi nhận kết quả trong [tài liệu vận hành](../backend/docs/OPERATIONS.md).
